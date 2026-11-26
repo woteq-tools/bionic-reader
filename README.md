@@ -58,6 +58,8 @@ assets/vendor/marked.min.js   Markdown parser (vendored, MIT)
 assets/vendor/purify.min.js   HTML sanitiser (vendored, Apache-2.0 / MPL-2.0)
 icons/                        generated icons
 tools/make-icons.mjs          regenerates the icons, zero dependencies
+tools/cdp-test.mjs            end-to-end test driven through Chrome DevTools
+tools/shot-element.mjs        screenshots a single element of a page
 ```
 
 ## Development
@@ -67,6 +69,19 @@ The app has no build step — serve the folder and open it:
 ```bash
 npm start          # npx serve . -l 8080
 npm run icons      # regenerate icons/
+```
+
+### Tests
+
+`tools/cdp-test.mjs` drives a headless Chrome through the DevTools Protocol and
+checks the whole app: Markdown rendering, the bionic highlighting (including
+that code blocks are left alone), settings persistence, service-worker
+registration, the manifest, the speech API, and — crucially — that the app
+still boots and renders the saved document with the network switched off.
+
+```bash
+npm start &
+npm test           # expects the app on http://localhost:8080
 ```
 
 ## Credits
