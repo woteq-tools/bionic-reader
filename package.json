@@ -1,0 +1,13 @@
+{
+  "name": "bionic-reader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paste Markdown and read it faster with Bionic Reading — an installable, offline-capable PWA by Woteq Tools",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes serve . -l 8080",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "keywords": ["bionic-reading", "markdown", "reader", "pwa", "offline", "tts"]
+}

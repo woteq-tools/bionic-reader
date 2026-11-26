@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Bionic Reader">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="113" fill="url(#bg)"/>
+  <rect x="87" y="77" width="338" height="358" rx="28" fill="#ffffff"/>
+  <g fill="#241d52">
+    <rect x="121" y="148" width="101" height="27" rx="13.5"/>
+    <rect x="121" y="213" width="81" height="27" rx="13.5"/>
+    <rect x="121" y="278" width="98" height="27" rx="13.5"/>
+  </g>
+  <rect x="121" y="343" width="57" height="27" rx="13.5" fill="#fbbf24"/>
+  <g fill="#c3c2ee">
+    <rect x="241" y="153" width="141" height="17" rx="8.5"/>
+    <rect x="221" y="218" width="161" height="17" rx="8.5"/>
+    <rect x="238" y="283" width="104" height="17" rx="8.5"/>
+    <rect x="197" y="348" width="84" height="17" rx="8.5"/>
+  </g>
+</svg>

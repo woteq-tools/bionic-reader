@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bionic Reader — Read Markdown Faster | Woteq Tools</title>
+<meta name="description" content="Paste Markdown and read it faster with Bionic Reading: the beginning of every word is bolded so your eyes hop from word to word. Free, offline-capable PWA with optional text-to-speech.">
+<meta name="keywords" content="bionic reading, markdown reader, read faster, bionic markdown, speed reading, markdown preview, tts reader, pwa">
+<meta name="theme-color" content="#4f46e5">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bionic Reader — Read Markdown Faster | Woteq Tools">
+<meta property="og:description" content="Paste Markdown, get Bionic Reading: the first letters of every word are bolded so your eyes can hop from word to word. Works offline.">
+<meta property="og:url" content="https://woteq-tools.github.io/bionic-reader/">
+<meta name="twitter:card" content="summary">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bionic Reader">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#tool">Skip to the reader</a>
+
+<header class="site-header">
+	<div class="wrap header-inner">
+		<a class="brand" href="https://woteq-tools.github.io/">
+			<span class="brand-mark" aria-hidden="true">
+				<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M6 5v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5"/>
+					<path d="M6 5l10 8L26 5"/>
+					<path d="M6 5H3m23 0h3"/>
+					<path d="M16 13v14"/>
+				</svg>
+			</span>
+			<span class="brand-text">Woteq<span class="brand-dot">.</span>Tools</span>
+		</a>
+
+		<nav class="header-nav" aria-label="Primary">
+			<a href="https://woteq-tools.github.io/">All tools</a>
+			<a class="btn btn-sm btn-ghost" href="https://github.com/woteq-tools/bionic-reader" target="_blank" rel="noopener">
+				<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+				GitHub
+			</a>
+			<button type="button" class="btn btn-sm btn-primary" id="installBtn" hidden>Install</button>
+		</nav>
+	</div>
+</header>
+
+<main class="wrap">
+
+	<section class="hero">
+		<p class="eyebrow">Bionic Reading · Markdown · Offline</p>
+		<h1>Read your Markdown <span class="grad">faster</span></h1>
+		<p class="lede">
+			Paste any Markdown below. Every word gets its first letters bolded — the
+			<bionic reading</b> trick that helps your eyes hop from word to word instead of
+			fixating on each one. Optionally, listen to it out loud.
+		</p>
+		<ul class="hero-badges">
+			<li>100% in your browser</li>
+			<li>Works offline</li>
+			<li>Installable PWA</li>
+			<li>Text-to-speech</li>
+		</ul>
+	</section>
+
+	<section class="panel" id="tool" aria-labelledby="tool-heading">
+		<h2 id="tool-heading" class="sr-only">Bionic markdown reader</h2>
+
+		<!-- ── Controls ────────────────────────────────────────────── -->
+		<div class="controls" role="group" aria-label="Reader settings">
+
+			<div class="ctl ctl-bionic">
+				<label class="ctl-label" for="bionicToggle">
+					<span class="switch">
+						<input type="checkbox" id="bionicToggle" checked>
+						<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+					</span>
+					Bionic
+				</label>
+				<input type="range" id="bionicRange" min="0" max="100" step="5" value="40"
+				       aria-label="How much of each word is bolded" aria-describedby="bionicValue">
+				<output class="ctl-value" id="bionicValue" for="bionicRange">40%</output>
+			</div>
+
+			<div class="ctl">
+				<label class="ctl-label" for="sizeRange">Text</label>
+				<input type="range" id="sizeRange" min="14" max="30" step="1" value="19"
+				       aria-label="Preview font size">
+				<output class="ctl-value" id="sizeValue" for="sizeRange">19px</output>
+			</div>
+
+			<div class="ctl">
+				<label class="ctl-label" for="heightRange">Spacing</label>
+				<input type="range" id="heightRange" min="1.2" max="2.4" step="0.1" value="1.8"
+				       aria-label="Preview line height">
+				<output class="ctl-value" id="heightValue" for="heightRange">1.8</output>
+			</div>
+
+			<div class="ctl">
+				<label class="ctl-label" for="themeSelect">Theme</label>
+				<select id="themeSelect">
+					<option value="auto">Auto</option>
+					<option value="light">Light</option>
+					<option value="dark">Dark</option>
+					<option value="sepia">Sepia</option>
+				</select>
+			</div>
+		</div>
+
+		<!-- ── Read aloud ───────────────────────────────────────────── -->
+		<div class="tts-bar">
+			<span class="ctl-label">
+				<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+				Read aloud
+			</span>
+
+			<div class="tts-buttons">
+				<button type="button" class="icon-btn" id="ttsPlay" title="Play / resume" aria-label="Play or resume reading aloud">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+				</button>
+				<button type="button" class="icon-btn" id="ttsPause" title="Pause" aria-label="Pause reading aloud">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3.5v14H7.5zM13 5h3.5v14H13z"/></svg>
+				</button>
+				<button type="button" class="icon-btn" id="ttsStop" title="Stop" aria-label="Stop reading aloud">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.6"/></svg>
+				</button>
+			</div>
+
+			<label class="sr-only" for="voiceSelect">Voice for reading aloud</label>
+			<select id="voiceSelect" aria-label="Voice for reading aloud"><option value="">System default</option></select>
+
+			<label class="ctl-label" for="rateRange">Speed</label>
+			<input type="range" id="rateRange" min="0.5" max="2" step="0.1" value="1" aria-label="Speech rate">
+			<output class="ctl-value" id="rateValue" for="rateRange">1.0×</output>
+		</div>
+
+		<!-- ── Mobile pane switcher ────────────────────────────────── -->
+		<div class="pane-tabs" role="tablist" aria-label="Switch between writing and reading">
+			<button type="button" role="tab" id="tabWrite" aria-controls="editorPane" aria-selected="true">Write</button>
+			<button type="button" role="tab" id="tabRead" aria-controls="previewPane" aria-selected="false">Read</button>
+		</div>
+
+		<!-- ── Workspace ───────────────────────────────────────────── -->
+		<div class="workspace" id="workspace">
+
+			<section class="pane pane-editor" id="editorPane" role="tabpanel" aria-labelledby="tabWrite">
+				<div class="pane-head">
+					<h3>Markdown</h3>
+					<div class="pane-actions">
+						<button type="button" class="btn btn-xs btn-ghost" id="openBtn">Open .md</button>
+						<button type="button" class="btn btn-xs btn-ghost" id="sampleBtn">Sample</button>
+						<button type="button" class="btn btn-xs btn-ghost" id="copyBtn">Copy</button>
+						<button type="button" class="btn btn-xs btn-ghost" id="downloadBtn">Download</button>
+						<button type="button" class="btn btn-xs btn-ghost danger" id="clearBtn">Clear</button>
+					</div>
+				</div>
+				<textarea id="editor" spellcheck="false" autocomplete="off"
+				          placeholder="Paste your Markdown here…&#10;&#10;# Hello&#10;This is **Markdown** and it becomes *bionic*."></textarea>
+				<input type="file" id="fileInput" accept=".md,.markdown,.txt,.text,text/markdown,text/plain" hidden>
+				<div class="pane-foot" id="stats">
+					<span><b id="statWords">0</b> words</span>
+					<span><b id="statChars">0</b> characters</span>
+					<span><b id="statTime">0</b> min read</span>
+					<span class="pane-hint">Saved locally on this device</span>
+				</div>
+			</section>
+
+			<section class="pane pane-preview" id="previewPane" role="tabpanel" aria-labelledby="tabRead">
+				<div class="pane-head">
+					<h3>Bionic preview</h3>
+					<div class="pane-actions">
+						<span class="bionic-badge" id="bionicBadge">Bionic 40%</span>
+					</div>
+				</div>
+				<article class="markdown-body" id="preview" aria-live="polite"></article>
+			</section>
+
+		</div>
+	</section>
+
+	<section class="notes">
+		<div class="grid-3">
+			<div class="note">
+				<h3>What is Bionic Reading?</h3>
+				<p>Instead of reading every letter, your eye fixes on the bolded start of each word and
+				glances at the rest. Studies suggest it can lift reading speed by up to 35% — and it
+				never changes the words, only how they are highlighted.</p>
+			</div>
+			<div class="note">
+				<h3>How the bolding works</h3>
+				<p>Each word keeps its first ~40% in bold and the rest in regular weight. Short words
+				(better) are bolded completely. Code, links and punctuation are left untouched, so
+				code samples stay readable.</p>
+			</div>
+			<div class="note">
+				<h3>Private by design</h3>
+				<p>Nothing is uploaded. The Markdown is parsed in your browser and stored only in this
+				device's local storage. The app is a small installable PWA that keeps working with
+				no connection at all.</p>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<footer class="site-footer">
+	<div class="wrap footer-inner">
+		<div class="footer-brand">
+			<span class="brand-mark small" aria-hidden="true">
+				<svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M6 5v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5"/><path d="M6 5l10 8L26 5"/><path d="M6 5H3m23 0h3"/><path d="M16 13v14"/>
+				</svg>
+			</span>
+			<span>Woteq<span class="brand-dot">.</span>Tools</span>
+		</div>
+		<nav class="footer-links" aria-label="Footer">
+			<a href="https://woteq-tools.github.io/">All tools</a>
+			<a href="https://github.com/woteq-tools/bionic-reader" target="_blank" rel="noopener">Source</a>
+			<a href="https://github.com/woteq-tools" target="_blank" rel="noopener">GitHub</a>
+		</nav>
+		<p class="footer-note">
+			Built with plain HTML, CSS &amp; JavaScript. Bionic reading technique inspired by
+			<a href="https://github.com/SyedSajjadHaider/bionic_reader" target="_blank" rel="noopener">bionic_reader</a>.
+		</p>
+	</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/vendor/marked.min.js"></script>
+<script src="assets/vendor/purify.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
